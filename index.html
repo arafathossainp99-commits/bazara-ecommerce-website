@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bazara — Everyday marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="announcement" role="status" aria-live="polite">FREE DELIVERY ON ORDERS OVER ৳1,500</div>
+
+  <header class="header">
+    <a class="logo" href="#" aria-label="Bazara home">BAZAR<span>A</span></a>
+
+    <label class="search" for="searchInput">
+      <span aria-hidden="true">⌕</span>
+      <input 
+        id="searchInput" 
+        type="search" 
+        placeholder="Search groceries, fashion, accessories..."
+        aria-label="Search products"
+      />
+    </label>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <button id="openAdmin" class="text-button" aria-label="Open admin panel">Admin</button>
+      <button id="openCart" class="basket-button" aria-label="Open shopping basket">
+        BASKET <span id="cartCount" aria-label="Items in basket">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">YOUR EVERYDAY MARKETPLACE</p>
+        <h1>Groceries, style<br />and everything else.</h1>
+        <p class="hero-text">
+          Shop fresh essentials, clothes and accessories from one simple store.
+        </p>
+        <a href="#shop" class="primary-button">SHOP NOW →</a>
+        <div class="trust-badges" role="region" aria-label="Trust indicators">
+          <span class="badge">🚚 Fast Delivery</span>
+          <span class="badge">🛡️ Secure Payment</span>
+          <span class="badge">🎧 24/7 Support</span>
+        </div>
+      </div>
+
+      <div class="hero-side" aria-label="Delivery message">
+        <strong>DELIVERY<br />TODAY</strong>
+        <span>Fresh essentials,<br />at your door.</span>
+      </div>
+    </section>
+
+    <section class="category-section" aria-label="Product categories">
+      <button class="category active" data-category="all" aria-pressed="true">All products</button>
+      <button class="category" data-category="grocery" aria-pressed="false">Groceries</button>
+      <button class="category" data-category="fashion" aria-pressed="false">Fashion</button>
+      <button class="category" data-category="accessory" aria-pressed="false">Accessories</button>
+      <button class="category" data-category="beauty" aria-pressed="false">Beauty</button>
+    </section>
+
+    <section id="shop" class="shop-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">POPULAR NOW</p>
+          <h2>Shop the edit</h2>
+        </div>
+        <span id="productTotal" aria-live="polite" aria-label="Product count"></span>
+      </div>
+
+      <div id="productGrid" class="product-grid" role="grid" aria-label="Product list"></div>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="drawer hidden" role="complementary" aria-label="Shopping basket">
+    <div class="drawer-header">
+      <h2>Your basket</h2>
+      <button id="closeCart" class="close-button" aria-label="Close basket">×</button>
+    </div>
+
+    <div id="cartItems" class="cart-items" role="list" aria-label="Basket items"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total" aria-label="Basket total">
+        <span>Total</span>
+        <strong id="cartTotal">৳0</strong>
+      </div>
+      <button id="checkoutButton" class="primary-button checkout-button">
+        CHECKOUT
+      </button>
+    </div>
+  </aside>
+
+  <section id="adminPanel" class="admin-panel hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="admin-box">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">STORE MANAGEMENT</p>
+          <h2 id="adminTitle">Product dashboard</h2>
+        </div>
+        <button id="closeAdmin" class="close-button" aria-label="Close admin panel">×</button>
+      </div>
+
+      <div class="admin-grid">
+        <form id="productForm" class="product-form">
+          <h3>Add a product</h3>
+
+          <label for="productName">
+            Product name
+            <input id="productName" name="name" required placeholder="Premium cotton shirt" />
+          </label>
+
+          <label for="productCategory">
+            Category
+            <select id="productCategory" name="category">
+              <option value="grocery">Grocery</option>
+              <option value="fashion">Fashion</option>
+              <option value="accessory">Accessory</option>
+              <option value="beauty">Beauty</option>
+            </select>
+          </label>
+
+          <label for="productPrice">
+            Price (৳)
+            <input id="productPrice" name="price" type="number" min="0" required placeholder="1200" />
+          </label>
+
+          <label for="productImage">
+            Image URL
+            <input
+              id="productImage"
+              name="image"
+              type="url"
+              required
+              placeholder="https://images.unsplash.com/..."
+            />
+          </label>
+
+          <button class="primary-button" type="submit">ADD PRODUCT</button>
+        </form>
+
+        <div class="admin-products-area">
+          <div class="admin-products-title">
+            <h3>Current products</h3>
+            <button id="resetProducts" class="reset-button" aria-label="Reset products to demo list">Reset demo products</button>
+          </div>
+          <div id="adminProductList" role="list" aria-label="Product list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
